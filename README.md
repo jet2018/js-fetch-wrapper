@@ -23,6 +23,7 @@ const { data, status } = await jet.get<{ id: number }>('users/1');
 
 - [Why jet-fetch](#why-jet-fetch)
 - [Install](#install)
+  - [Use a CDN](#use-a-cdn)
 - [Requirements](#requirements)
 - [Quick start](#quick-start)
 - [Creating a client](#creating-a-client)
@@ -71,6 +72,34 @@ yarn add jet-fetch
 
 ```bash
 pnpm add jet-fetch
+```
+
+### Use a CDN
+
+Choose one of the following examples for a browser with `fetch`. Both bundles include
+the core API without React hooks. The URLs use `@2` to follow the latest 2.x release.
+For production, pin an exact release that includes the files under `dist/cdn/`.
+
+**Classic script (jsDelivr)** exposes the core exports on `window.JetFetch`.
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/jet-fetch@2/dist/cdn/jet-fetch.min.js"></script>
+<script>
+  const jet = new JetFetch.Jet();
+  jet.get('/api/users').then(({ data }) => console.log(data));
+</script>
+```
+
+**ES module (unpkg)** lets you import the same exports directly.
+
+```html
+<script type="module">
+  import { Jet } from 'https://unpkg.com/jet-fetch@2/dist/cdn/jet-fetch.esm.min.js';
+
+  const jet = new Jet();
+  const { data } = await jet.get('/api/users');
+  console.log(data);
+</script>
 ```
 
 ---

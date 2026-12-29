@@ -6,6 +6,8 @@
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/types/index.d.ts",
+  "unpkg": "./dist/cdn/jet-fetch.min.js",
+  "jsdelivr": "./dist/cdn/jet-fetch.min.js",
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
@@ -27,7 +29,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "npm run clean && npm run build:esm && npm run build:cjs && npm run build:types && node scripts/write-cjs-package.mjs",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs && npm run build:types && node scripts/write-cjs-package.mjs && npm run build:cdn",
+    "build:cdn": "node scripts/build-cdn.mjs",
     "build:esm": "tsc -p tsconfig.esm.json",
     "build:cjs": "tsc -p tsconfig.cjs.json",
     "build:types": "tsc -p tsconfig.types.json",
@@ -73,6 +76,7 @@
   "devDependencies": {
     "@types/node": "^22.10.2",
     "@types/react": "^18.3.18",
+    "esbuild": "^0.21.3",
     "react": "^18.3.1",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
